@@ -1,14 +1,18 @@
 import { App } from '@slack/bolt'
 import { config } from "dotenv"
+import { readFile } from 'fs/promises';
+import { execFile
+
+ } from 'child_process';
+ import { promisify} from 'util';
 import { writeFile } from 'fs/promises';
-import type { ReplOptions } from 'repl';
 config();
 const app = new App({
     token: process.env.SLACK_BOT_TOKEN!,
     appToken: process.env.SLACK_APP_TOKEN!,
     socketMode: true,
 });
-
+const execFileAsync=promisify(execFile);
 app.event('member_joined_channel', async ({ event, say }) => {
         if (event.channel === process.env.CHANNEL_ID) {
             await say(`<@${event.user}> ping me with the music of your choice if you want a visualizer for it :3`);
@@ -31,6 +35,7 @@ app.event('member_joined_channel', async ({ event, say }) => {
 
         ) {
             await say('ON IT!!');
+            await say(`Please standby for yer visualization!!! [ can take from 2 - 15+ minutes, depending on audio length :/ ]`)
             const file=event.files.find(file=> file.mimetype === `audio/mpeg`);
             if (!file) return;
            
@@ -45,6 +50,15 @@ app.event('member_joined_channel', async ({ event, say }) => {
 
             const audio=Buffer.from(await reply.arrayBuffer());
             await writeFile(`input.mp3`, audio);
+            await execFileAsync(`node`, [`node_modules/tsx/dist/cli.mjs`, `src/renderer/renderer.ts`]);
+            
+            const final=await readFile(`out.mp4`)
+            await app.client.files.uploadV2({
+                channel_id: event.channel,
+                file: final,
+                filename: `visualizer.mp4`,
+            });
+            
             await say(`upload success, please standby for your visualization!!! [ can take from 2 - 15+ minutes, depending on audio length :/ ]`)
         }
     });

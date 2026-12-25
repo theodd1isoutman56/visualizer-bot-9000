@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title> visualizer bot 9000, debug screen</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -49,29 +50,18 @@
         ctx.clearRect(0,0, canvas.width, canvas.height);
         const barwidth = canvas.width /data.length;
         for (let i=0; i < data.length; i++) {
-            const height=data[i];
+            const height=(data[i]/255) *280
+            ctx.fillStyle = 'Gold'
         ctx.fillRect(
             i * barwidth,
-            (canvas.height-height)/2,
-            barwidth-1,
+            (canvas.height-height),
+            barwidth-4,
             height
         );
         }
         requestAnimationFrame(draw);
     }
-    </script>
 
-
-
-
-
-
-
-
-
-
-
-
-
+</script>
 </body>
 </html>
