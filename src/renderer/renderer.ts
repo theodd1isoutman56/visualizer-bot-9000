@@ -12,7 +12,7 @@ const size={width:1280, height:720}
 
  const page = await browser.newPage({viewport:size,recordVideo: {dir: '.', size}})
  await page.goto(pathToFileURL(resolve('index.html')).href)
- await page.setInputFiles('#file', 'advent.mp3')
+ await page.setInputFiles('#file', 'input.mp3')
 await page.waitForFunction(() => Number.isFinite((document.querySelector('audio') as HTMLAudioElement).duration))
  const start=Date.now()
 await page.evaluate(() => (document.querySelector('audio') as HTMLAudioElement).play())
@@ -24,7 +24,7 @@ const video=page.video()!
 await page.close()
 await video.saveAs('video.webm')
 await browser.close()
-execFileSync('ffmpeg', ['-y', '-ss', `${skip}`, '-i', 'video.webm', '-i', 'advent.mp3',
+execFileSync('ffmpeg', ['-y', '-ss', `${skip}`, '-i', 'video.webm', '-i', 'input.mp3',
     '-map', '0:v', '-map', '1:a', '-pix_fmt', 'yuv420p', '-shortest', 'out.mp4'])
 rmSync('video.webm', {force:true})
 rmSync('page', {recursive: true,force:true})

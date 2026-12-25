@@ -1,5 +1,7 @@
 import { App } from '@slack/bolt'
 import { config } from "dotenv"
+import { writeFile } from 'fs/promises';
+import type { ReplOptions } from 'repl';
 config();
 const app = new App({
     token: process.env.SLACK_BOT_TOKEN!,
@@ -29,8 +31,23 @@ app.event('member_joined_channel', async ({ event, say }) => {
 
         ) {
             await say('ON IT!!');
+            const file=event.files.find(file=> file.mimetype === `audio/mpeg`);
+            if (!file) return;
+           
+            const get=() => fetch(file.url_private_download!, {
+                headers: {Authorization: `Bearer ${process.env.SLACK_BOT_TOKEN}`}
+            });
+            const reply=await get().catch(get).catch(get);
+            if (!reply.ok) {
+                await say('download error :( retry or dm @theodd1isoutman56');
+                return;
+            }
+
+            const audio=Buffer.from(await reply.arrayBuffer());
+            await writeFile(`input.mp3`, audio);
+            await say(`upload success, please standby for your visualization!!! [ can take from 2 - 15+ minutes, depending on audio length :/ ]`)
         }
-    })
+    });
 
 
     await app.start(process.env.PORT || 3000);
