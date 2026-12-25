@@ -24,7 +24,8 @@
   "homepage": "https://github.com/theodd1isoutman56/visualizer-bot-9000#readme",
   "dependencies": {
     "@slack/bolt": "^5.2.1",
-    "dotenv": "^18.0.10"
+    "dotenv": "^18.0.10",
+    "playwright": "^1.66.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
