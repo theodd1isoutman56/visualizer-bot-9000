@@ -23,6 +23,6 @@ const video=page.video()!
 await page.close()
 await video.saveAs('video.webm')
 await browser.close()
-execFileSync('ffmpeg', ['-y', '-ss', `${skip+0.2}`, '-i', 'video.webm', '-i', 'input.mp3',
+execFileSync('ffmpeg', ['-y', '-ss', `${skip+0.3}`, '-i', 'video.webm', '-i', 'input.mp3',
     '-map', '0:v', '-map', '1:a', '-pix_fmt', 'yuv420p', '-shortest', 'out.mp4'])
 rmSync('video.webm', {force:true})
