@@ -1,3 +1,4 @@
+<img width="575" height="575" alt="Screenshot 2026-12-25 094118" src="https://github.com/user-attachments/assets/1be1577d-b3c2-4a30-8739-4a67cbdd1d26" />
 # VISUALIZER BOT 9000
 ## MADE FOR ADVENT DAY 10
 
