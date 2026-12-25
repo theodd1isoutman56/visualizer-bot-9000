@@ -3,20 +3,22 @@ import {resolve} from 'path'
 import { execFileSync } from 'child_process'
 import {pathToFileURL
  } from 'url'
-
+const size={width:1280, height:720}
  const browser = await chromium.launch({
     headless: true,
     args: ['--autoplay-policy=no-user-gesture-required'],
  })
+ const start=Date.now()
  const page = await browser.newPage({viewport:size,recordVideo: {dir: '.', size}})
  await page.goto(pathToFileURL(resolve('index.html')).href)
  await page.setInputFiles('#file', 'song.mp3')
- 
- const start=Date.now()
+
+
 await page.evaluate(() => (document.querySelector('audio') as HTMLAudioElement).play())
+const skip=(Date.now() - start) / 1000
 await page.waitForFunction(() => (document.querySelector('audio') as HTMLAudioElement).ended, null, {timeout:0})
 const video=page.video()!
-const skip=(Date.now() - start) / 1000
+
 await page.close()
 await video.saveAs('video.webm')
 await browser.close()
