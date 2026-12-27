@@ -16,7 +16,7 @@ const execFileAsync=promisify(execFile);
 let sent=false;
 app.event('member_joined_channel', async ({ event, say }) => {
         if (event.channel === process.env.CHANNEL_ID) {
-            await say(`<@${event.user}> ping me with the music of your choice if you want a visualizer for it :3`);
+            await say(`<@${event.user}> ping me with the music of your choice if you want a visualizer for it :3 (must be .mp3 format!!!)`);
         }
     });
 
@@ -34,7 +34,7 @@ app.event('member_joined_channel', async ({ event, say }) => {
             event.text &&
              /\b(thank you|thanks|thx|ty|thank u|thank|thank youu|thank youuu|thxx|tyy|merci|thnaks|thnak|awesome)\b/i.test(event.text)
 ) {
-        await say(`no problem!! just mention me with another song if you want a visualizer for that one too!! :O`);
+        await say(`no problem!! just mention me with another .mp3 if you want a visualizer for that one too!! :O`);
         sent = false;
         return;
 }
