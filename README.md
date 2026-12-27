@@ -32,3 +32,6 @@ made on VSCODE with heavy help from the advent guides, and Claude for debugging 
 
 
 <img width="1088" height="567" alt="image" src="https://github.com/user-attachments/assets/8e7cb649-23ca-4186-a65b-fd9aecfde68a" />
+
+<img width="954" height="886" alt="image" src="https://github.com/user-attachments/assets/cdf17020-0cb1-49b9-8c57-9bd55a927ead" />
+
