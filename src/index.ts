@@ -35,7 +35,7 @@ app.event('member_joined_channel', async ({ event, say }) => {
 
         ) {
             await say('ON IT!!');
-            await say(`Please standby for yer visualization!!! [ can take from 2 - 15+ minutes, depending on audio length :/ ]`)
+            await say(`Please standby for yer visualization!!! [ can take from 30 seconds - 15+ minutes, depending on audio length :/ ]`)
             const file=event.files.find(file=> file.mimetype === `audio/mpeg`);
             if (!file) return;
            
@@ -59,7 +59,7 @@ app.event('member_joined_channel', async ({ event, say }) => {
                 filename: `visualizer.mp4`,
             });
             
-            await say(`upload success, please standby for your visualization!!! [ can take from 2 - 15+ minutes, depending on audio length :/ ]`)
+            await say(`upload success!`)
         }
     });
 
